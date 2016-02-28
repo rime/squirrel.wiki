@@ -1,7 +1,7 @@
 # 想要实现的功能 按下shift 来切换中英文状态
 理想的情况是 mac 只保留一个Squirrel 输入法，用Squirrel 中的功能（shift切换中英文状态）<br/>
 现实的情况是 mac 不允许删除默认的 英文输入法，且默认某些Application输入法状态是系统默认的英文<br/>
-所以有时实现切换中英文会变得很繁琐 （系统英文态<---> Squirrel英文态<---->Squirrel英文态)
+所以有时实现切换中英文会变得很繁琐 （系统英文态<---> Squirrel英文态<---->Squirrel中文态)
 
 解决方案 不使用 Squirrel英文态，但是依然想用Shift_L 来切换中英文状态
 

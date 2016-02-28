@@ -20,4 +20,4 @@ Karabiner 中[private.xml 相关文档](https://pqrs.org/osx/karabiner/xml.html.
   </item>
 
 ```
-然后重新起Karabiner,并在Kanabiner 配置界面上勾上 (Shift_L to Shift_L) 选项，起用以上配置即可
+然后重起Karabiner,并在Kanabiner 配置界面上勾上 (Shift_L to Shift_L) 选项，起用以上配置即可

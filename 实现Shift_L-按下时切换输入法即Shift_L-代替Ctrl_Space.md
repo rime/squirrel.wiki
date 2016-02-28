@@ -3,7 +3,8 @@
 现实的情况是 mac 不允许删除默认的 英文输入法，且默认某些Application输入法状态是系统默认的英文<br/>
 所以有时实现切换中英文会变得很繁琐 （系统英文态<---> Squirrel英文态<---->Squirrel中文态)
 
-解决方案 不使用 Squirrel英文态，但是依然想用Shift_L 来切换中英文状态
+解决方案 不使用 Squirrel英文态，但是依然想用Shift_L 来切换中英文状态<br/>
+（系统英文态<---->Squirrel中文态)
 
 #  需要 配合 [Karabiner](https://github.com/tekezo/Karabiner)   来使用
 Karabiner 中[private.xml 相关文档](https://pqrs.org/osx/karabiner/xml.html.en)

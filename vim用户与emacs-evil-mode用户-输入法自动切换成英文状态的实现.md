@@ -25,9 +25,9 @@
 Karabiner 中[private.xml 相关文档](https://pqrs.org/osx/karabiner/xml.html.en)
 只需要在其中加入以下配置
 原理是在中文输入法状态按下Ctrl-g 会执行两部操作
-1 按escape 以确保中文输入框是关闭的
-2 切回英文输入法状态
-3 在英文输入法下再一次发送ctrl-g按键事件
+##### 按escape 以确保中文输入框是关闭的
+##### 切回英文输入法状态
+##### 在英文输入法下再一次发送ctrl-g按键事件
 以下配置只在 Emacs程序或终端下有效，其他程序不受影响
 
 ```

@@ -25,8 +25,9 @@
 Karabiner 中[private.xml 相关文档](https://pqrs.org/osx/karabiner/xml.html.en)
 只需要在其中加入以下配置
 原理是在中文输入法状态按下Ctrl-g 会执行两部操作
-1 切回英文输入法状态
-2 在英文输入法下再一次发送ctrl-g按键事件
+1 按escape 以确保中文输入框是关闭的
+2 切回英文输入法状态
+3 在英文输入法下再一次发送ctrl-g按键事件
 以下配置只在 Emacs程序或终端下有效，其他程序不受影响
 
 ```
@@ -35,7 +36,7 @@ Karabiner 中[private.xml 相关文档](https://pqrs.org/osx/karabiner/xml.html.
     <inputsource_only>CHINESE</inputsource_only>
       <only>EMACS,TERMINAL</only>
     <identifier>remap.chinese_2_english_by_emacs_ctrl_g</identifier>
-    <autogen>__KeyToKey__  KeyCode::G, ModifierFlag::CONTROL_L, KeyCode::VK_CHANGE_INPUTSOURCE_ENGLISH,KeyCode::G, ModifierFlag::CONTROL_L</autogen>
+    <autogen>__KeyToKey__  KeyCode::G, ModifierFlag::CONTROL_L,KeyCode::ESCAPE, KeyCode::VK_CHANGE_INPUTSOURCE_ENGLISH,KeyCode::G, ModifierFlag::CONTROL_L</autogen>
   </item>
   
   <item>
@@ -43,8 +44,9 @@ Karabiner 中[private.xml 相关文档](https://pqrs.org/osx/karabiner/xml.html.
     <inputsource_only>CHINESE</inputsource_only>
       <only>VI,TERMINAL</only>
     <identifier>remap.chinese_2_english_by_vip_escape</identifier>
-    <autogen>__KeyToKey__  KeyCode::ESCAPE, KeyCode::VK_CHANGE_INPUTSOURCE_ENGLISH,KeyCode::ESCAPE</autogen>
+    <autogen>__KeyToKey__  KeyCode::ESCAPE,KeyCode::ESCAPE, KeyCode::VK_CHANGE_INPUTSOURCE_ENGLISH,KeyCode::ESCAPE</autogen>
   </item>
+
 ```
 然后重起Karabiner,并在Kanabiner 配置界面上勾上 (Emacs或终端下按Ctrl-g 切换回英文输入法状态) 选项，启用以上配置即可
 

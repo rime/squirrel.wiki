@@ -1,0 +1,55 @@
+对于Vi用户，迫切希望拥有的一个需求是 切回到Normal状态（命令状态）时输入法自动切换成英文状态<br/>
+而我是Emacs+ evil-mode用户,evil-mode 是emacs下模拟Vi操作模式的一个插件，<br/>
+在emacs中我有以下代码实现ctrl-g 切回到evil的normal状态<br/>
+所以我想要的功能是当我在emacs下按下Ctrl-g时输入法切换成英文态，并且evil切换成normal state(命令模式)<br/>
+同时也为Vi 用户提供escape 时切回英文状态的选项
+```
+(defadvice keyboard-quit (before evil-insert-to-nornal-state activate)
+  "C-g back to normal state"
+  (when  (evil-insert-state-p)
+    (cond
+     ((equal (evil-initial-state major-mode) 'normal)
+      (evil-normal-state))
+     ((equal (evil-initial-state major-mode) 'insert)
+      (evil-normal-state))
+     ((equal (evil-initial-state major-mode) 'motion)
+      (evil-motion-state))
+     (t
+      (if (equal last-command 'keyboard-quit)
+          (evil-normal-state)           ;如果初始化state不是normal ，按两次才允许转到normal state
+        (evil-change-to-initial-state)) ;如果初始化state不是normal ，按一次 转到初始状态
+      ))))
+```
+
+###  需要 配合 [Karabiner](https://github.com/tekezo/Karabiner)   来使用
+Karabiner 中[private.xml 相关文档](https://pqrs.org/osx/karabiner/xml.html.en)
+只需要在其中加入以下配置
+原理是在中文输入法状态按下Ctrl-g 会执行两部操作
+1 切回英文输入法状态
+2 在英文输入法下再一次发送ctrl-g按键事件
+以下配置只在 Emacs程序或终端下有效，其他程序不受影响
+
+```
+  <item>
+    <name>Emacs或终端下按Ctrl-g 切换回英文输入法状态 </name>
+    <inputsource_only>CHINESE</inputsource_only>
+      <only>EMACS,TERMINAL</only>
+    <identifier>remap.chinese_2_english_by_emacs_ctrl_g</identifier>
+    <autogen>__KeyToKey__  KeyCode::G, ModifierFlag::CONTROL_L, KeyCode::VK_CHANGE_INPUTSOURCE_ENGLISH,KeyCode::G, ModifierFlag::CONTROL_L</autogen>
+  </item>
+  
+  <item>
+    <name>Vi或终端下按escape 切换回英文输入法状态 </name>
+    <inputsource_only>CHINESE</inputsource_only>
+      <only>VI,TERMINAL</only>
+    <identifier>remap.chinese_2_english_by_vip_escape</identifier>
+    <autogen>__KeyToKey__  KeyCode::ESCAPE, KeyCode::VK_CHANGE_INPUTSOURCE_ENGLISH,KeyCode::ESCAPE</autogen>
+  </item>
+```
+然后重起Karabiner,并在Kanabiner 配置界面上勾上 (Emacs或终端下按Ctrl-g 切换回英文输入法状态) 选项，启用以上配置即可
+
+另外推荐一个有用的软件，
+可以根据当前输入法 在屏幕布上显示不同的颜色，以方便你快速区分当前是哪种输入法
+https://pqrs.org/osx/ShowyEdge/index.html.en
+
+我的更多 Karabiner相关配置参见https://github.com/jixiuf/dotfiles/blob/master/mac/Karabiner/private.xml

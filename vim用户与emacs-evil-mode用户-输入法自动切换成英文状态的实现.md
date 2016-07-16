@@ -31,13 +31,19 @@ Karabiner 中[private.xml 相关文档](https://pqrs.org/osx/karabiner/xml.html.
 以下配置只在 Emacs程序或终端下有效，其他程序不受影响
 
 ```
-  <item>
-    <name>Emacs或终端下按Ctrl-g 切换回英文输入法状态 </name>
-    <inputsource_only>CHINESE</inputsource_only>
+    <item>
+      <name>Emacs或终端下按Ctrl-g 切换回英文输入法状态 </name>
+      <inputsource_only>CHINESE</inputsource_only>
       <only>EMACS,TERMINAL</only>
-    <identifier>remap.chinese_2_english_by_emacs_ctrl_g</identifier>
-    <autogen>__KeyToKey__  KeyCode::G, ModifierFlag::CONTROL_L,KeyCode::ESCAPE, KeyCode::VK_CHANGE_INPUTSOURCE_ENGLISH,KeyCode::G, ModifierFlag::CONTROL_L</autogen>
-  </item>
+      <identifier>remap.chinese_2_english_by_emacs_ctrl_g</identifier>
+      <autogen>__KeyToKey__  KeyCode::G, ModifierFlag::CONTROL_L,
+      KeyCode::ESCAPE, 
+      KeyCode::VK_CHANGE_INPUTSOURCE_ENGLISH,
+      KeyCode::G, ModifierFlag::CONTROL_L,
+      KeyCode::G, ModifierFlag::CONTROL_L
+      </autogen>
+    </item>
+
   
   <item>
     <name>Vi或终端下按escape 切换回英文输入法状态 </name>

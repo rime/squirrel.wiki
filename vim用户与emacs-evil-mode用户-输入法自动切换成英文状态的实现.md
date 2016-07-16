@@ -55,3 +55,16 @@ Karabiner 中[private.xml 相关文档](https://pqrs.org/osx/karabiner/xml.html.
 https://pqrs.org/osx/ShowyEdge/index.html.en
 
 我的更多 Karabiner相关配置参见https://github.com/jixiuf/dotfiles/blob/master/mac/Karabiner/private.xml
+
+
+tips 
+
+在shift 切换中英文的过程中，经常导致squirrel 切到ascii输入英文的状态
+故我在default.custom.yaml中加入以下代码以禁用squirrel自身的shift 切换中英文状态
+```
+patch:
+  ascii_composer/switch_key:
+    Caps_Lock: commit_code
+    Shift_L: noop
+    Shift_R: noop
+```

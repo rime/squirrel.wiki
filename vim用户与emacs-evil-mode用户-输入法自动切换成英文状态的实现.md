@@ -19,6 +19,9 @@
           (evil-normal-state)           ;如果初始化state不是normal ，按两次才允许转到normal state
         (evil-change-to-initial-state)) ;如果初始化state不是normal ，按一次 转到初始状态
       ))))
+
+(global-set-key (kbd "<f18>") 'evil-insert-state) ;mac karabiner用来控制输入法
+(define-key isearch-mode-map (kbd "<f18>") 'evil-insert-state) ;详见isearch-pre-command-hook
 ```
 
 ###  需要 配合 [Karabiner](https://github.com/tekezo/Karabiner)   来使用

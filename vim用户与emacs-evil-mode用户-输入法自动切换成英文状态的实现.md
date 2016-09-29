@@ -1,3 +1,4 @@
+(Kanabiner 在最新的macos seirra 中失效了）
 对于Vi用户，迫切希望拥有的一个需求是 切回到Normal状态（命令状态）时输入法自动切换成英文状态<br/>
 而我是Emacs+ evil-mode用户,evil-mode 是emacs下模拟Vi操作模式的一个插件，<br/>
 在emacs中我有以下代码实现ctrl-g 切回到evil的normal状态<br/>

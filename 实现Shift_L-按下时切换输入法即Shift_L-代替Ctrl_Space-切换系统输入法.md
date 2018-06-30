@@ -4,8 +4,60 @@
 现实的情况是 mac 不允许删除默认的 英文输入法，且默认某些Application输入法状态是系统默认的英文<br/>
 所以有时实现切换中英文会变得很繁琐 （系统英文态<---> Squirrel英文态<---->Squirrel中文态)
 
+
 解决方案 不使用 Squirrel英文态，但是依然想用Shift_L 来切换中英文状态<br/>
 （系统英文态<---->Squirrel中文态)
+
+这种用法需要将squirrel 配置成禁用ascii_mode的形式
+即schema.yaml将输入法默认改为中文态
+```
+switches:
+  - name: ascii_mode
+    reset: 0
+    states: [ 中文, 西文 ]
+
+```
+default.custom.yaml中
+```
+patch:
+  ascii_composer/switch_key:
+    # Shift_L: clear
+    # Shift_R: clear
+    Shift_L: noop
+    Shift_R: noop
+  key_binder/bindings:
+    - { when: always, accept: Control+Shift+2, toggle: ascii_mode }
+    # Ctrl-g
+    # - { when: composing, accept: Control+g,  send: Escape}
+    - { when: always, accept: Control+g,  send: Escape}
+    - { when: always, accept: F17,  send: Escape}
+
+```
+squirrel.custom.yaml 
+ ```
+patch:
+  us_keyboard_layout: false
+  # 修改默认输入法的状态
+  # wubi_pinyin.schema.yaml. 里有个reset: 奖0 改成1 就变成默认英文输入状态
+  # http://bbs.feng.com/forum.php?mod=viewthread&tid=5127693
+  #设置 某些程序 默认的输入法初始状态
+  #首先查看程序的 Info.plist 文件,如/Emacs.app/Info.plist 得到 Bundle Identifier，通常是形如 com.apple.Xcode 的字符串。
+  # windows 上例如，要在 gVim 裏面默認關閉中文輸入，可如此設定：
+  # patch:
+  #   app_options/gvim.exe:  # 程序名字全用小寫字母
+  #     ascii_mode: true
+  app_options:
+    com.googlecode.iterm2:
+        ascii_mode: false
+    com.apple.dt.Xcode:
+        ascii_mode: false
+    org.gnu.Aquamacs:
+        ascii_mode: false
+    org.gnu.Emacs:
+        ascii_mode: false
+        no_inline: true
+
+```
 
 ###  需要 配合 https://github.com/tekezo/Karabiner-Elements
 
@@ -230,4 +282,3 @@
 }
 
 ```
-然后重起Karabiner,并在Kanabiner 配置界面上勾上 (Shift_L to Shift_L) 选项，启用以上配置即可

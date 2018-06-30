@@ -1,3 +1,6 @@
+此方法在最新版的mac上无效 不必再尝试了
+
+
 输入法相关的配置在 ~/Library/Preferences/com.apple.HIToolbox.plist中
 
 对此文件的修改需要重启才能生效（在手动修改的过程中 尽量避免切换输入法，切换输入法会导致此文件的改变）

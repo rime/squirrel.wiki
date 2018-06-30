@@ -9,14 +9,38 @@
 （系统英文态<---->Squirrel中文态)
 
 这种用法需要将squirrel 配置成禁用ascii_mode的形式
-即schema.yaml将输入法默认改为中文态
+将你用的schema的输入法改为只有中文一种状态，如
+ wubi_pinyin.schema.yaml
 ```
 switches:
   - name: ascii_mode
     reset: 0
-    states: [ 中文, 西文 ]
+    states: [ 中文] #只保留中文输入法，避免无意间切到英文输入状态，因为我使用系统的英文输入法，还不是rime的
+#   states: [ 中文, 西文 ]
+#或者使用下面这种语法来打patch
+# switches/@0/states:  [ 中文]
+```
+或者以打补丁的方式wubi_pinyin.schema.custom.yaml
+```
+patch:
+# switches:
+#   - name: ascii_mode
+#     reset: 0
+#     states: [ 中文, 西文 ]
+  
+# wubi_pinyin.schema.yaml. 里有个reset: 奖0 改成1 就变成默认英文输入状态
+# 設輸入方案裏 {name: ascii_mode} 在 switches: 列表中爲第一項，即下標 0
+# 默认中文状态
+  switches/@0/reset: 0
+  # 默认英文状态
+  # switches/@0/reset: 1
+
+  # 只保留中文输入法，避免无意间切到英文输入状态，因为我使用系统的英文输入法，还不是rime的
+  # states: [ 中文, 西文 ]
+  switches/@0/states:  [ 中文]
 
 ```
+
 default.custom.yaml中
 ```
 patch:

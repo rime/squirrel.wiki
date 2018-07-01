@@ -10,9 +10,9 @@
 
 这种用法需要将squirrel 配置成禁用ascii_mode的形式
 
-###  不过似乎把ascii_composer从processors移除效果更好， 只是不知道会不会有负作用，待验证
+###  1 把ascii_composer从processors移除， 只是不知道会不会有负作用，待验证
 
-###  将你用的schema的输入法改为只有中文一种状态，如 wubi_pinyin.schema.yaml
+###  2 将你用的schema的输入法改为只有中文一种状态，如 wubi_pinyin.schema.yaml
 ```
 switches:
   - name: ascii_mode

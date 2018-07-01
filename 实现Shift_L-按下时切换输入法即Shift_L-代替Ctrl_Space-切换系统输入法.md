@@ -220,7 +220,7 @@ patch:
                               }
                            },
                            {
-                              "shell_command" : "open -g hammerspoon://emacs_evil_insert_state"
+                              "key_code" : "f18"
                            }
                         ],
                         "conditions" : [
@@ -305,4 +305,11 @@ patch:
    ]
 }
 
+```
+
+```
+(global-set-key (kbd "<f17>") 'evil-normal-state) ;mac karabiner用来控制输入法
+(define-key isearch-mode-map (kbd "<f17>") 'evil-normal-state) ;详见isearch-pre-command-hook
+(global-set-key (kbd "<f18>") 'evil-insert-state) ;mac karabiner用来控制输入法
+(define-key isearch-mode-map (kbd "<f18>") 'evil-insert-state) ;详见isearch-pre-command-hook
 ```

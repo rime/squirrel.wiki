@@ -9,8 +9,10 @@
 （系统英文态<---->Squirrel中文态)
 
 这种用法需要将squirrel 配置成禁用ascii_mode的形式
-将你用的schema的输入法改为只有中文一种状态，如
- wubi_pinyin.schema.yaml
+
+# 不过似乎把ascii_composer从processors移除效果更好， 只是不知道会不会有负作用，待验证
+
+# 将你用的schema的输入法改为只有中文一种状态，如 wubi_pinyin.schema.yaml
 ```
 switches:
   - name: ascii_mode
@@ -20,7 +22,7 @@ switches:
 #或者使用下面这种语法来打patch
 # switches/@0/states:  [ 中文]
 ```
-或者以打补丁的方式wubi_pinyin.schema.custom.yaml
+# 或者以打补丁的方式wubi_pinyin.schema.custom.yaml
 ```
 patch:
 # switches:
@@ -41,7 +43,7 @@ patch:
 
 ```
 
-default.custom.yaml中
+# default.custom.yaml中
 ```
 patch:
   ascii_composer/switch_key:
@@ -57,7 +59,7 @@ patch:
     - { when: always, accept: F17,  send: Escape}
 
 ```
-squirrel.custom.yaml 
+# squirrel.custom.yaml 
  ```
 patch:
   us_keyboard_layout: false

@@ -2,6 +2,7 @@
 
 **基本的使用請參攷 [Rime 代碼之家](https://github.com/rime/home/wiki)**
 
+* [鼠鬚管介面定製指南](https://github.com/rime/squirrel/wiki/squirrel.yaml-配置指南)
 * [鼠鬚管：如何查找合用字體之名](https://github.com/rime/squirrel/wiki/鼠鬚管：如何查找合用字體之名)
 
 * 主題設計助手
@@ -17,6 +18,7 @@
 
 **Link to [Rime Home](https://github.com/rime/home/wiki), general Rime Wiki**
 
+* [Squirrel UI Customization Guide](https://github.com/rime/squirrel/wiki/squirrel.yaml-配置指南)
 * [Squirrel: How to find correct font names](https://github.com/rime/squirrel/wiki/鼠鬚管：如何查找合用字體之名)
 
 * Theme Designer

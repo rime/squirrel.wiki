@@ -62,6 +62,7 @@
 * preset_color_schemes: 配色方案列於此項下
   * name: 名稱，無實際效果，僅供展示
   * author: 作者，無實際效果，僅供展示
+  * color_space: `display_p3`/`srgb` 色值所用色域
   * back_color: 候選框背景色
   * border_color: 候選框邊框色（邊框粗細爲`border_height`、`border_width`中小者，小于零則不顯示）
   * preedit_back_color: 編輯區背景色
@@ -76,3 +77,4 @@
   * hilited_candidate_text_color: 高亮候選詞色
   * hilited_candidate_label_color: 高亮候選序號色
   * hilited_comment_text_color: 高亮候選註釋色
+  * `style`中除`color_scheme`、`color_scheme_dark`外其餘諸項亦可於此覆蓋

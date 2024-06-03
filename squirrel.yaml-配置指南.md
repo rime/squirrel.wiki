@@ -1,4 +1,4 @@
-## squirrel.yaml 配置指南
+## 鼠鬚管介面定製指南
 
 * 此處列出所有可用之選項，以便使用鼠鬚管的各位自定義喜歡的樣式。示例請參攷[自帶squirrel.yaml](https://github.com/rime/squirrel/blob/master/data/squirrel.yaml)，定製時請使用`squirrel.custom.yaml`文件patch   
 * **一般用戶請不要直接修改`squirrel.yaml`，否則可能丢失修改的內容，切記**   

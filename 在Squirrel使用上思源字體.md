@@ -6,7 +6,7 @@
 
 ``` bash
 cd ~/Library/Rime/build
-vim squirrel.yaml
+vim squirrel.custom.yaml
 ```
 
 然後, 將以下的Copy過去

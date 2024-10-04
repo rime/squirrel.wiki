@@ -5,8 +5,8 @@
 首先, 下載 [Source Han Sans](http://tcpdiag.dl.sourceforge.net/project/source-han-sans.adobe/SourceHanSansTWHK-1.000.zip).
 
 ``` bash
-cd ~/Library/Rime
-mvim squirrel.custom.yaml
+cd ~/Library/Rime/build
+vim squirrel.yaml
 ```
 
 然後, 將以下的Copy過去
